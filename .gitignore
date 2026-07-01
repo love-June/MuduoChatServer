@@ -7,6 +7,7 @@
 *.out
 *.log
 build/
+build_wsl/
 cmake-build-*/
 bin/
 lib/

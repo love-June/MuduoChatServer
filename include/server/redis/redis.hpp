@@ -4,7 +4,7 @@
 #include <hiredis/hiredis.h>
 #include <thread>
 #include <functional>
-using namespace std;
+#include <mutex>
 
 class Redis
 {
@@ -12,33 +12,27 @@ public:
     Redis();
     ~Redis();
 
-    // 连接redis服务器 
     bool connect();
-
-    // 向redis指定的通道channel发布消息
-    bool publish(int channel, string message);
-
-    // 向redis指定的通道subscribe订阅消息
+    bool publish(int channel, std::string message);
     bool subscribe(int channel);
-
-    // 向redis指定的通道unsubscribe取消订阅消息
     bool unsubscribe(int channel);
-
-    // 在独立线程中接收订阅通道中的消息
     void observer_channel_message();
+    void init_notify_handler(std::function<void(int, std::string)> fn);
 
-    // 初始化向业务层上报通道消息的回调对象
-    void init_notify_handler(function<void(int, string)> fn);
+    // ====== 缓存方法 ======
+    // SETEX key ttl value（二进制安全，用%b）
+    bool cacheSet(const std::string& key, const std::string& value, int ttl = 300);
+    // GET key，不存在返回空字符串
+    std::string cacheGet(const std::string& key);
+    // DEL key
+    bool cacheDel(const std::string& key);
 
 private:
-    // hiredis同步上下文对象，负责publish消息
     redisContext *_publish_context;
-
-    // hiredis同步上下文对象，负责subscribe消息
     redisContext *_subcribe_context;
-
-    // 回调操作，收到订阅的消息，给service层上报
-    function<void(int, string)> _notify_message_handler;
+    std::function<void(int, std::string)> _notify_message_handler;
+    std::mutex _pub_mutex;   // 保护 publish_context
+    std::mutex _sub_mutex;    // 保护 subscribe/unsubscribe 写操作
 };
 
 #endif

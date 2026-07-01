@@ -1,4 +1,5 @@
 #include "json.hpp"
+#include "protocol.hpp"
 #include <iostream>
 #include <thread>
 #include <string>
@@ -148,7 +149,7 @@ int main(int argc, char **argv)
 
             g_isLoginSuccess = false;
 
-            int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0);
+            int len = sendWithLength(clientfd, request);
             if (len == -1)
             {
                 cerr << "send login msg error:" << request << endl;
@@ -183,7 +184,7 @@ int main(int argc, char **argv)
             js["password"] = pwd;
             string request = js.dump();
 
-            int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0);
+            int len = sendWithLength(clientfd, request);
             if (len == -1)
             {
                 cerr << "send reg msg error:" << request << endl;
@@ -310,22 +311,21 @@ void doLoginResponse(json &responsejs)
     }
 }
 
-// 子线程 - 专门处理接收服务器消息
+// 子线程 - 专门处理接收服务器消息（长度前缀帧协议）
 void readTaskHandler(int clientfd)
 {
     for (;;)
     {
-        char buffer[1024] = {0};
-        // 阻塞等待接收服务器数据
-        int len = recv(clientfd, buffer, 1024, 0);
-        if (-1 == len || 0 == len)
+        // 按长度前缀帧协议接收: 4字节头 + 消息体，自动处理粘包/半包
+        string msg;
+        if (!recvWithLength(clientfd, msg))
         {
             close(clientfd);
             exit(-1);
         }
 
         // 反序列化JSON
-        json js = json::parse(buffer);
+        json js = json::parse(msg);
         int msgtype = js["msgid"].get<int>();
 
         // 一对一聊天消息
@@ -357,6 +357,36 @@ void readTaskHandler(int clientfd)
         {
             doRegResponse(js);
             sem_post(&rwsem); // 通知主线程注册结果处理完成
+            continue;
+        }
+
+        // 添加好友响应
+        if (ADD_FRIEND_MSG_ACK == msgtype)
+        {
+            if (0 == js["errno"].get<int>())
+                cout << ">>> 添加好友成功" << endl;
+            else
+                cerr << ">>> 添加好友失败: " << js["errmsg"].get<string>() << endl;
+            continue;
+        }
+
+        // 创建群组响应
+        if (CREATE_GROUP_MSG_ACK == msgtype)
+        {
+            if (0 == js["errno"].get<int>())
+                cout << ">>> 创建群组成功, groupid = " << js["groupid"].get<int>() << endl;
+            else
+                cerr << ">>> 创建群组失败: " << js["errmsg"].get<string>() << endl;
+            continue;
+        }
+
+        // 加入群组响应
+        if (ADD_GROUP_MSG_ACK == msgtype)
+        {
+            if (0 == js["errno"].get<int>())
+                cout << ">>> 加入群组成功" << endl;
+            else
+                cerr << ">>> 加入群组失败: " << js["errmsg"].get<string>() << endl;
             continue;
         }
     }
@@ -475,7 +505,7 @@ void addfriend(int clientfd, string str)
     js["friendid"] = friendid;
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send addfriend msg error -> " << buffer << endl;
@@ -504,7 +534,7 @@ void chat(int clientfd, string str)
     js["time"] = getCurrentTime();
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send chat msg error -> " << buffer << endl;
@@ -531,7 +561,7 @@ void creategroup(int clientfd, string str)
     js["groupdesc"] = groupdesc;
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send creategroup msg error -> " << buffer << endl;
@@ -548,7 +578,7 @@ void addgroup(int clientfd, string str)
     js["groupid"] = groupid;
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send addgroup msg error -> " << buffer << endl;
@@ -577,7 +607,7 @@ void groupchat(int clientfd, string str)
     js["time"] = getCurrentTime();
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send groupchat msg error -> " << buffer << endl;
@@ -592,7 +622,7 @@ void loginout(int clientfd, string)
     js["id"] = g_currentUser.getId();
     string buffer = js.dump();
 
-    int len = send(clientfd, buffer.c_str(), strlen(buffer.c_str()) + 1, 0);
+    int len = sendWithLength(clientfd, buffer);
     if (-1 == len)
     {
         cerr << "send loginout msg error -> " << buffer << endl;
@@ -607,10 +637,11 @@ void loginout(int clientfd, string)
 string getCurrentTime()
 {
     auto tt = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-    struct tm *ptm = localtime(&tt);
+    struct tm tm_buf;
+    localtime_r(&tt, &tm_buf);  // 线程安全版本，不使用静态缓冲区
     char date[60] = {0};
-    sprintf(date, "%d-%02d-%02d %02d:%02d:%02d",
-            (int)ptm->tm_year + 1900, (int)ptm->tm_mon + 1, (int)ptm->tm_mday,
-            (int)ptm->tm_hour, (int)ptm->tm_min, (int)ptm->tm_sec);
+    snprintf(date, sizeof(date), "%d-%02d-%02d %02d:%02d:%02d",
+            (int)tm_buf.tm_year + 1900, (int)tm_buf.tm_mon + 1, (int)tm_buf.tm_mday,
+            (int)tm_buf.tm_hour, (int)tm_buf.tm_min, (int)tm_buf.tm_sec);
     return std::string(date);
 }

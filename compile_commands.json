@@ -1,0 +1,74 @@
+[
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/chatserver.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/chatserver.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/chatserver.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/chatserver.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/chatservice.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/chatservice.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/chatservice.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/chatservice.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/main.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/main.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/main.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/main.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/db/db.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/db/db.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/db/db.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/db/db.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/friendmodel.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/friendmodel.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/groupmodel.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/groupmodel.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/offlinemessagemodel.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/offlinemessagemodel.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/model/usermodel.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/usermodel.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/model/usermodel.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/model/usermodel.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/server",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatServer.dir/redis/redis.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/redis/redis.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/server/redis/redis.cpp",
+  "output": "src/server/CMakeFiles/ChatServer.dir/redis/redis.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/src/client",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ChatClient.dir/main.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/src/client/main.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/src/client/main.cpp",
+  "output": "src/client/CMakeFiles/ChatClient.dir/main.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/example",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++17 -o CMakeFiles/ChatBench.dir/bench_main.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/example/bench_main.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/example/bench_main.cpp",
+  "output": "example/CMakeFiles/ChatBench.dir/bench_main.cpp.o"
+},
+{
+  "directory": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/build_wsl/example",
+  "command": "/usr/bin/c++  -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/db -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/model -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/redis -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/client -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/thirdparty -I/mnt/e/D_AI/Claude_Code/MuduoChatServer/include/server/threadpool -I/usr/include/mysql -I/home/love_june/release-install-cpp11/include -g -std=gnu++14 -o CMakeFiles/ConnBench.dir/conn_bench.cpp.o -c /mnt/e/D_AI/Claude_Code/MuduoChatServer/example/conn_bench.cpp",
+  "file": "/mnt/e/D_AI/Claude_Code/MuduoChatServer/example/conn_bench.cpp",
+  "output": "example/CMakeFiles/ConnBench.dir/conn_bench.cpp.o"
+}
+]

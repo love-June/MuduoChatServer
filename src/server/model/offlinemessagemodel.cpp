@@ -1,35 +1,27 @@
 #include "offlinemessagemodel.hpp"
 #include "db.h"
 #include <string>
+using namespace std;
 
-// 存储用户的离线信息
+// offlinemessage表: userid(int) message(varchar(1000))
+
 void OfflineMsgModel::insert(int userid, string msg)
 {
-    // 1. 转义单引号，避免SQL语法错误
-    std::string safe_msg = msg;
-    size_t pos = 0;
-    while ((pos = safe_msg.find("'", pos)) != std::string::npos) {
-        safe_msg.insert(pos, "'");
-        pos += 2;
-    }
-
-    // 2. 组装sql语句
-    char sql[1024] = {0};
-    sprintf(sql, "insert into offlinemessage(userid, message) values(%d,'%s')", userid, safe_msg.c_str());
-
     MySQL mysql;
-    if (mysql.connect())
-    {
-        mysql.update(sql);
-    }
+    if (!mysql.connect()) return;
+
+    // 使用 mysql_real_escape_string 做专业 SQL 转义
+    char sql[1024] = {0};
+    snprintf(sql, sizeof(sql), "insert into offlinemessage(userid, message) values(%d, '%s')",
+            userid, mysql.escape(msg).c_str());
+
+    mysql.update(sql);
 }
 
-// 删除用户的离线消息
 void OfflineMsgModel::remove(int userid)
 {
-    // 1.组装sql语句
     char sql[1024] = {0};
-    sprintf(sql, "delete from offlinemessage where userid=%d", userid);
+    snprintf(sql, sizeof(sql), "delete from offlinemessage where userid = %d", userid);
 
     MySQL mysql;
     if (mysql.connect())
@@ -38,12 +30,10 @@ void OfflineMsgModel::remove(int userid)
     }
 }
 
-// 查询用户的离线消息
 vector<string> OfflineMsgModel::query(int userid)
 {
-    // 1.组装sql语句
     char sql[1024] = {0};
-    sprintf(sql, "select message from offlinemessage where userid= %d", userid);
+    snprintf(sql, sizeof(sql), "select message from offlinemessage where userid = %d", userid);
 
     vector<string> vec;
     MySQL mysql;
@@ -52,9 +42,8 @@ vector<string> OfflineMsgModel::query(int userid)
         MYSQL_RES *res = mysql.query(sql);
         if (res != nullptr)
         {
-            //把userid用户的所有离线消息放入vec中返回
             MYSQL_ROW row;
-            while((row = mysql_fetch_row(res))!=nullptr)
+            while ((row = mysql_fetch_row(res)) != nullptr)
             {
                 vec.push_back(row[0]);
             }
